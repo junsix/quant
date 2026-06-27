@@ -27,7 +27,7 @@ $$
 IR은 액티브 수익을 액티브 위험으로 나눈 비율이다. 벤치마크 대비 초과수익 $\alpha_t = r_{p,t} - r_{b,t}$ 를 액티브 수익, 그 표준편차(추적오차, tracking error)를 액티브 위험이라 하면
 
 $$
-\mathrm{IR} = \frac{\mathbb{E}[\alpha]}{\operatorname{std}(\alpha)} = \frac{\mathbb{E}[\alpha]}{\mathrm{TE}}
+\mathrm{IR} = \frac{\mathbb{E}[\alpha]}{\mathrm{std}(\alpha)} = \frac{\mathbb{E}[\alpha]}{\mathrm{TE}}
 $$
 
 Sharpe 비율(trading03)이 무위험수익률 대비 총수익을 총위험으로 나눈 것이라면, IR은 벤치마크 대비 초과수익을 추적오차로 나눈 것이다. 둘 다 "단위 위험당 보상"이라는 형태는 같지만 분자·분모의 기준점이 다르다. 롱숏 시장중립 포트폴리오에서는 벤치마크가 0(현금)이라 IR과 Sharpe가 사실상 같아진다. 이 장의 롱숏 백테스트가 그 경우다.
@@ -39,7 +39,7 @@ Sharpe 비율(trading03)이 무위험수익률 대비 총수익을 총위험으�
 IC는 신호 $s_{i}$ 와 다음 기간 실현 수익률 $r_{i}$ 의 횡단면 상관이다. 매 시점 $t$ 마다 그 시점의 종목 단면에서
 
 $$
-\mathrm{IC}_t = \operatorname{corr}_i\!\big(s_{i,t},\; r_{i,t+1}\big)
+\mathrm{IC}_t = \mathrm{corr}_i\!\big(s_{i,t},\; r_{i,t+1}\big)
 $$
 
 를 구하고, 시간에 걸쳐 평균한 $\overline{\mathrm{IC}} = \mathbb{E}_t[\mathrm{IC}_t]$ 를 그 신호의 IC라 부른다(측정은 A03에서 다뤘다). 순위 기반(Spearman)으로 재면 이상치에 강하다. IC는 $[-1, 1]$ 의 무차원 수이고, 주식 단면 신호에서 시간평균 IC가 0.05만 돼도 "쓸 만하다"고 본다. 0.1을 넘으면 의심부터 해야 한다. 거의 항상 데이터스누핑이거나 미래 정보 누설이다.
@@ -53,14 +53,14 @@ $$
 가장 단순한 모형부터 세운다. 시점 $t$ 에 표준화된 신호 $s_{i,t}$ (단면 평균 0, 표준편차 1)가 있고, 실현 초과수익 $r_{i,t+1}$ 도 단면에서 표준화돼 있다고 하자. IC의 정의에 따라 신호와 수익을 선형으로 묶으면
 
 $$
-r_{i,t+1} = \mathrm{IC}\cdot s_{i,t} + u_{i,t+1}, \qquad \operatorname{corr}(s, u)=0
+r_{i,t+1} = \mathrm{IC}\cdot s_{i,t} + u_{i,t+1}, \qquad \mathrm{corr}(s, u)=0
 $$
 
 가 된다($\mathrm{IC}$ 가 회귀계수이자 상관계수인 것은 양변이 표준화돼 있기 때문이다). 신호에 비례해 베팅한다면, 곧 포지션 $w_{i,t}\propto s_{i,t}$ 로 잡으면, 한 시점의 기대 액티브 수익은 신호와 수익의 내적이고 그 기댓값은 $\mathrm{IC}$ 에 비례한다. 신호 하나로 만든 베팅의 신호 대 잡음은 $\mathrm{IC}$ 정도다. IC가 작다는 것은 한 번의 베팅에서는 거의 운에 묻힌다는 뜻이다.
 
 ### 3.2 BR개의 독립 베팅을 더하기
 
-펀더멘털 법칙의 심장은 여기다. 서로 (근사적으로) **독립인 베팅이 $\mathrm{BR}$ 개** 있다고 하자. breadth $\mathrm{BR}$ 은 독립적인 예측 기회의 수다. 각 베팅 $k$ 의 액티브 수익을 $a_k$ 라 하면, 단순화를 위해 각 베팅이 같은 기대값 $\mathbb{E}[a_k] = c\cdot\mathrm{IC}$ 와 같은 분산 $\operatorname{Var}(a_k)=\sigma_a^2$ 를 가진다고 두자($c$ 는 베팅 크기 상수). 포트폴리오의 총 액티브 수익은 합이다.
+펀더멘털 법칙의 심장은 여기다. 서로 (근사적으로) **독립인 베팅이 $\mathrm{BR}$ 개** 있다고 하자. breadth $\mathrm{BR}$ 은 독립적인 예측 기회의 수다. 각 베팅 $k$ 의 액티브 수익을 $a_k$ 라 하면, 단순화를 위해 각 베팅이 같은 기대값 $\mathbb{E}[a_k] = c\cdot\mathrm{IC}$ 와 같은 분산 $\mathrm{Var}(a_k)=\sigma_a^2$ 를 가진다고 두자($c$ 는 베팅 크기 상수). 포트폴리오의 총 액티브 수익은 합이다.
 
 $$
 \alpha = \sum_{k=1}^{\mathrm{BR}} a_k
@@ -75,13 +75,13 @@ $$
 분산은 다르다. **독립 가정**(이 가정을 반드시 기억하라) 아래에서는 공분산 항이 모두 0이라 분산도 그냥 더해진다.
 
 $$
-\operatorname{Var}(\alpha) = \sum_{k=1}^{\mathrm{BR}} \operatorname{Var}(a_k) + 2\sum_{k<l}\underbrace{\operatorname{Cov}(a_k, a_l)}_{=\,0\ (\text{독립})} = \mathrm{BR}\cdot\sigma_a^2
+\mathrm{Var}(\alpha) = \sum_{k=1}^{\mathrm{BR}} \mathrm{Var}(a_k) + 2\sum_{k<l}\underbrace{\mathrm{Cov}(a_k, a_l)}_{=\,0\ (\text{독립})} = \mathrm{BR}\cdot\sigma_a^2
 $$
 
 이 비대칭(기댓값은 $\mathrm{BR}$ 에 비례, 분산도 $\mathrm{BR}$ 에 비례하지만 표준편차는 $\sqrt{\mathrm{BR}}$ 에 비례)이 모든 것을 만든다. IR을 계산하면
 
 $$
-\mathrm{IR} = \frac{\mathbb{E}[\alpha]}{\operatorname{std}(\alpha)} = \frac{\mathrm{BR}\cdot c\cdot\mathrm{IC}}{\sqrt{\mathrm{BR}}\cdot\sigma_a} = \frac{c}{\sigma_a}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{BR}}
+\mathrm{IR} = \frac{\mathbb{E}[\alpha]}{\mathrm{std}(\alpha)} = \frac{\mathrm{BR}\cdot c\cdot\mathrm{IC}}{\sqrt{\mathrm{BR}}\cdot\sigma_a} = \frac{c}{\sigma_a}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{BR}}
 $$
 
 비례상수 $c/\sigma_a$ 를 1로 흡수하는 표준화(각 베팅의 액티브 수익 단위를 IC가 곧 신호 대 잡음이 되도록 잡음) 아래에서
@@ -94,7 +94,7 @@ $$
 
 ### 3.3 $\sqrt{\mathrm{BR}}$ 은 곧 $\sqrt{N}$: stats06과 같은 뿌리
 
-이 제곱근은 새로운 마법이 아니다. stats06에서 본 표본평균의 표준오차 $\operatorname{std}(\bar X) = \sigma/\sqrt{N}$ 와 정확히 같은 현상이다. $\mathrm{BR}$ 개의 독립 베팅을 평균낸다고 보면, 베팅 하나의 신호 대 잡음 $\mathrm{IC}$ 에 $\sqrt{\mathrm{BR}}$ 이 곱해져 전체 신호 대 잡음이 $\mathrm{IC}\cdot\sqrt{\mathrm{BR}}$ 이 된다. 독립 관측을 $N$ 개 모으면 신호 대 잡음(SNR)이 $\sqrt{N}$ 으로 개선된다는 대수의 법칙이, 베팅의 언어로 다시 나타난 것이다.
+이 제곱근은 새로운 마법이 아니다. stats06에서 본 표본평균의 표준오차 $\mathrm{std}(\bar X) = \sigma/\sqrt{N}$ 와 정확히 같은 현상이다. $\mathrm{BR}$ 개의 독립 베팅을 평균낸다고 보면, 베팅 하나의 신호 대 잡음 $\mathrm{IC}$ 에 $\sqrt{\mathrm{BR}}$ 이 곱해져 전체 신호 대 잡음이 $\mathrm{IC}\cdot\sqrt{\mathrm{BR}}$ 이 된다. 독립 관측을 $N$ 개 모으면 신호 대 잡음(SNR)이 $\sqrt{N}$ 으로 개선된다는 대수의 법칙이, 베팅의 언어로 다시 나타난 것이다.
 
 이 동일성을 기억하면 두 가지 함정을 피한다. 첫째, **독립이 아닌 베팅은 $N$ 개로 세면 안 된다.** 평균의 표준오차도 관측이 상관되면 $\sigma/\sqrt{N}$ 보다 크다(유효 표본 크기가 줄어든다, stats03). breadth도 똑같이 깎인다(아래 4절). 둘째, breadth를 두 배로 늘려도 IR은 $\sqrt{2}\approx 1.41$ 배밖에 안 는다. IR을 두 배로 만들려면 breadth를 네 배로 늘려야 한다. 수확체감이 제곱근에 박혀 있다.
 
@@ -139,7 +139,7 @@ $$
 3절의 유도는 포지션을 신호에 정확히 비례($w\propto s$)하게 잡을 수 있다고 가정했다. 현실은 그렇지 못하다. 공매도 금지, 종목별 비중 상한, 회전율 한도, 거래비용, 유동성 제약이 이상적 포지션을 실현 가능한 포지션으로 찌그러뜨린다. Clarke, de Silva, Thorley(2002)는 이 손실을 한 숫자로 묶었다. transfer coefficient는 이상적 포지션과 실제 포지션의 (위험조정) 상관이다.
 
 $$
-\mathrm{TC} = \operatorname{corr}\big(w^{\text{ideal}},\; w^{\text{real}}\big), \qquad 0 \le \mathrm{TC} \le 1
+\mathrm{TC} = \mathrm{corr}\big(w^{\text{ideal}},\; w^{\text{real}}\big), \qquad 0 \le \mathrm{TC} \le 1
 $$
 
 이상적 포지션을 100% 구현하면 $\mathrm{TC}=1$, 제약 때문에 신호의 절반만 전달되면 $\mathrm{TC}=0.5$ 식이다. 펀더멘털 법칙의 일반화된 형태는
@@ -240,7 +240,7 @@ $$
 
 ## 10. 핵심 정리 (한 문단)
 
-펀더멘털 법칙 $\mathrm{IR}=\mathrm{IC}\cdot\sqrt{\mathrm{BR}}$ 은 예측의 질(IC)과 독립 베팅의 수(breadth)가 곱으로 결합해 운용 성과(IR)를 만든다고 말한다. 제곱근은 독립 베팅 $\mathrm{BR}$ 개를 모으면 기댓값은 $\mathrm{BR}$ 에, 표준편차는 $\sqrt{\mathrm{BR}}$ 에 비례해 신호 대 잡음이 $\sqrt{\mathrm{BR}}$ 로 개선된다는 stats06의 $1/\sqrt{N}$ 과 같은 통계다(독립 가정이 핵심). 그러나 베팅이 시간 자기상관 $\rho$ 로 묶이면 유효 breadth가 $\mathrm{BR}\cdot\frac{1-\rho}{1+\rho}$ 로 깎이고, 횡단면 공통 노출도 breadth를 줄인다. 제약·비용은 transfer coefficient $\mathrm{TC}=\operatorname{corr}(w^{\text{ideal}}, w^{\text{real}})\le 1$ 로 실현 IR을 $\mathrm{IR}_{\text{실현}}=\mathrm{TC}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{BR}_{\text{eff}}}$ 까지 깎는다. 최종 복리 성장은 $g^\*\propto\mathrm{IR}^2/2$ 로 IR 제곱에 비례하지만, 추정오차 때문에 풀 Kelly는 천장일 뿐이다. 정직한 검증은 이론 IR과 실현 IR의 격차를 측정해 그것이 자기상관·상관·비용·crowding이 먹은 정보임을 인정하는 데서 시작한다.
+펀더멘털 법칙 $\mathrm{IR}=\mathrm{IC}\cdot\sqrt{\mathrm{BR}}$ 은 예측의 질(IC)과 독립 베팅의 수(breadth)가 곱으로 결합해 운용 성과(IR)를 만든다고 말한다. 제곱근은 독립 베팅 $\mathrm{BR}$ 개를 모으면 기댓값은 $\mathrm{BR}$ 에, 표준편차는 $\sqrt{\mathrm{BR}}$ 에 비례해 신호 대 잡음이 $\sqrt{\mathrm{BR}}$ 로 개선된다는 stats06의 $1/\sqrt{N}$ 과 같은 통계다(독립 가정이 핵심). 그러나 베팅이 시간 자기상관 $\rho$ 로 묶이면 유효 breadth가 $\mathrm{BR}\cdot\frac{1-\rho}{1+\rho}$ 로 깎이고, 횡단면 공통 노출도 breadth를 줄인다. 제약·비용은 transfer coefficient $\mathrm{TC}=\mathrm{corr}(w^{\text{ideal}}, w^{\text{real}})\le 1$ 로 실현 IR을 $\mathrm{IR}_{\text{실현}}=\mathrm{TC}\cdot\mathrm{IC}\cdot\sqrt{\mathrm{BR}_{\text{eff}}}$ 까지 깎는다. 최종 복리 성장은 $g^\*\propto\mathrm{IR}^2/2$ 로 IR 제곱에 비례하지만, 추정오차 때문에 풀 Kelly는 천장일 뿐이다. 정직한 검증은 이론 IR과 실현 IR의 격차를 측정해 그것이 자기상관·상관·비용·crowding이 먹은 정보임을 인정하는 데서 시작한다.
 
 ## 참고 자료
 
