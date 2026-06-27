@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter-runtime/
+Untitled*.ipynb
+
+# 캐시된 가격 데이터 (재생성 가능)
+lab/shared/_cache/
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+
+# 리뷰·생성 산출물 (run별 작업 공간)
+_workspace/*
+!_workspace/.gitkeep

@@ -1,0 +1,17 @@
+# 핵심
+numpy
+pandas
+scipy
+matplotlib
+
+# 통계
+statsmodels        # 회귀, 시계열(ADF, ARIMA), 검정
+seaborn            # 분포·상관 시각화
+
+# 트레이딩 / 데이터
+yfinance           # 가격 데이터 수집 (무료, 학습용)
+pyarrow            # parquet 캐시
+
+# 노트북
+jupyterlab
+ipykernel
